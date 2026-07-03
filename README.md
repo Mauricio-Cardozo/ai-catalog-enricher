@@ -8,18 +8,7 @@ This tool takes raw product data, cleans it, deduplicates it, and generates desc
 
 ## Before → After
 
-```
-Input:
-  "cepillo auto. quita pelos"  | no description
-  "GUANTE QUITA PELOS MASCOTAS"  | no description
-  "Cama Perro Grande"            | no description
-  "Cama Perro Grande"            | (duplicate)
-
-Output:
-  "Cepillo Automático A Vapor Quita Pelos"  | "Eliminá los pelos de tus mascotas..."
-  "Guante Quita Pelos Mascotas"             | "Protege tu hogar con este guante..."
-  "Cama Perro Grande"                       | "Cómoda cama para perros grandes..."
-```
+![AI Catalog Enricher](screenshots/before-after.png)
 
 ## Quick start
 
