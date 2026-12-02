@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, os, re, sys
+import argparse, os, re, sys, unicodedata
 from pathlib import Path
 from difflib import SequenceMatcher
 
@@ -14,8 +14,45 @@ TEMPLATES = {
 }
 
 
+SIZE_TOKENS = {
+    "xs", "s", "m", "l", "xl", "xxl", "xxxl",
+    "chico", "chica", "mediano", "mediana", "grande", "small", "medium", "large",
+}
+UNIT_PATTERNS = [
+    (r"(litros|litro|lts|lt|l)", "l"),
+    (r"(kilos|kilo|kgs|kg)", "kg"),
+    (r"(gramos|grs|gr|g)", "g"),
+    (r"(ml)", "ml"),
+]
+NUMBER_RE = r"\d+(?:[.,]\d+)?"
+# A number plus its (already normalized) unit, so "500g" and "500kg" differ
+QUANTITY_RE = NUMBER_RE + r"(?:ml|kg|l|g)?"
+
+
+def _normalize_name(s: str) -> str:
+    s = unicodedata.normalize("NFKD", str(s).lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    for pattern, unit in UNIT_PATTERNS:
+        s = re.sub(rf"({NUMBER_RE})\s*{pattern}\b", rf"\g<1>{unit}", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def _similar(a: str, b: str) -> float:
-    return SequenceMatcher(None, a.lower(), b.lower()).ratio()
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def _sizes(s: str) -> set[str]:
+    return {t for t in re.split(r"[^a-z0-9]+", s) if t in SIZE_TOKENS}
+
+
+def _is_duplicate(a: str, b: str) -> bool:
+    """True only if the names are near-identical AND share the same numbers and sizes."""
+    na, nb = _normalize_name(a), _normalize_name(b)
+    if _similar(na, nb) <= 0.85:
+        return False
+    if set(re.findall(QUANTITY_RE, na)) != set(re.findall(QUANTITY_RE, nb)):
+        return False
+    return _sizes(na) == _sizes(nb)
 
 
 def load(path: str) -> pd.DataFrame:
@@ -47,7 +84,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     if name_col:
         seen, keep = [], []
         for n in df[name_col]:
-            dup = any(_similar(n, s) > 0.85 for s in seen)
+            dup = any(_is_duplicate(n, s) for s in seen)
             keep.append(not dup)
             if not dup:
                 seen.append(n)
