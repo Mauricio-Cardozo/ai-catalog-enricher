@@ -128,16 +128,24 @@ def generate_descriptions(df: pd.DataFrame, use_ai: bool) -> pd.DataFrame:
 
     client, use_gemini = None, False
     if use_ai:
-        if "GEMINI_API_KEY" in os.environ:
-            import google.generativeai as genai
-            genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-            client = genai.GenerativeModel("gemini-2.0-flash")
-            use_gemini = True
-        elif "OPENAI_API_KEY" in os.environ:
-            from openai import OpenAI
-            client = OpenAI()
-        else:
-            print("No API key found. Falling back to templates.")
+        try:
+            if "GEMINI_API_KEY" in os.environ:
+                import google.generativeai as genai
+                genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+                client = genai.GenerativeModel("gemini-2.0-flash")
+                use_gemini = True
+            elif "OPENAI_API_KEY" in os.environ:
+                from openai import OpenAI
+                client = OpenAI()
+            else:
+                print("No API key found. Falling back to templates.")
+                use_ai = False
+        except ImportError:
+            print(
+                "Install openai (pip install openai) or google-generativeai "
+                "(pip install google-generativeai), or use: pip install -r requirements-ai.txt. "
+                "Falling back to templates."
+            )
             use_ai = False
 
     descs = []
