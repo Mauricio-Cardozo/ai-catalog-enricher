@@ -66,8 +66,9 @@ def load(path: str) -> pd.DataFrame:
 
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.dropna(how="all").dropna(axis=1, how="all")
+    df = df.dropna(how="all").dropna(axis=1, how="all").copy()
     df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
+    df = df.fillna("")
 
     # Normalize text columns
     for col in df.columns:
@@ -144,7 +145,7 @@ def generate_descriptions(df: pd.DataFrame, use_ai: bool) -> pd.DataFrame:
         name = str(row[name_col])
         cat = str(row[cat_col]) if cat_col else ""
         existing = str(row.get("description", ""))
-        if existing.strip() and existing.lower() != "nan":
+        if existing.strip():
             descs.append(existing)
         elif use_ai:
             descs.append(_ai_desc(name, cat, client, use_gemini))
