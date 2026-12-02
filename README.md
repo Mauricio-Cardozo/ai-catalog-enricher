@@ -35,6 +35,10 @@ python enrich.py sample_data/productos.csv --ai
 | `--ai` | Generate descriptions with OpenAI or Gemini instead of templates |
 | `-o, --output` | Output path (default `output/<input>_enriched.csv`) |
 
+## Example run
+
+![Terminal output](screenshots/terminal-output.png)
+
 ## What it does
 
 | Step | What |
