@@ -1,0 +1,402 @@
+{
+ "raw": {
+  "columns": [
+   "Item Code",
+   "Product Title",
+   "Category",
+   "Price",
+   "Color",
+   "Material",
+   "Description"
+  ],
+  "rows": [
+   [
+    "FD-110",
+    "self-cleaning SLICKER brush",
+    "Pets",
+    "18.50",
+    "",
+    "",
+    ""
+   ],
+   [
+    "FD-204",
+    "STAINLESS STEEL DOG BOWL RED",
+    "Pets",
+    "14.00",
+    "Red",
+    "Stainless steel",
+    ""
+   ],
+   [
+    "FD-205",
+    "STAINLESS STEEL DOG BOWL BLUE",
+    "Pets",
+    "14.00",
+    "Blue",
+    "Stainless steel",
+    ""
+   ],
+   [
+    "",
+    "Stainless steel dog bowls red",
+    "Pets",
+    "14.00",
+    "",
+    "",
+    ""
+   ],
+   [
+    "EL-031",
+    "men's  usb-c watch charger 2m",
+    "Electronics",
+    "21.90",
+    "Black",
+    "Nylon",
+    ""
+   ],
+   [
+    "EL-044",
+    "LED desk lamp.",
+    "Home",
+    "32.00",
+    "",
+    "Aluminum",
+    "Slim desk lamp with a weighted base."
+   ],
+   [
+    "HM-118",
+    "automatic feeder 5 liters",
+    "Pets",
+    "89.99",
+    "White",
+    "",
+    ""
+   ],
+   [
+    "",
+    "AUTOMATIC FEEDER 5L",
+    "Pets",
+    "89.99",
+    "",
+    "",
+    ""
+   ],
+   [
+    "HM-119",
+    "automatic feeder 10L",
+    "Pets",
+    "119.00",
+    "White",
+    "",
+    ""
+   ],
+   [
+    "HM-130",
+    "Wool Throw blanket",
+    "Home",
+    "54.00",
+    "Sand",
+    "Wool",
+    ""
+   ],
+   [
+    "",
+    "wool throw blanket",
+    "Home",
+    "49.00",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "row_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "views": {
+  "en": {
+   "columns": [
+    "Item Code",
+    "Product Title",
+    "Category",
+    "Price",
+    "Color",
+    "Material",
+    "Description"
+   ],
+   "name": "Product Title",
+   "description": "Description",
+   "rows": [
+    [
+     "FD-110",
+     "Self-Cleaning Slicker Brush",
+     "Pets",
+     "18.50",
+     "",
+     "",
+     "Self-Cleaning Slicker Brush, from our Pets range."
+    ],
+    [
+     "FD-204",
+     "Stainless Steel Dog Bowl Red",
+     "Pets",
+     "14.00",
+     "Red",
+     "Stainless steel",
+     "Stainless Steel Dog Bowl Red, from our Pets range. Color: Red. Material: Stainless steel."
+    ],
+    [
+     "FD-205",
+     "Stainless Steel Dog Bowl Blue",
+     "Pets",
+     "14.00",
+     "Blue",
+     "Stainless steel",
+     "Stainless Steel Dog Bowl Blue, from our Pets range. Color: Blue. Material: Stainless steel."
+    ],
+    [
+     "EL-031",
+     "Men's USB-C Watch Charger 2m",
+     "Electronics",
+     "21.90",
+     "Black",
+     "Nylon",
+     "Men's USB-C Watch Charger 2m, from our Electronics range. Color: Black. Material: Nylon."
+    ],
+    [
+     "EL-044",
+     "LED Desk Lamp",
+     "Home",
+     "32.00",
+     "",
+     "Aluminum",
+     "Slim desk lamp with a weighted base."
+    ],
+    [
+     "HM-118",
+     "Automatic Feeder 5 Liters",
+     "Pets",
+     "89.99",
+     "White",
+     "",
+     "Automatic Feeder 5 Liters, from our Pets range. Color: White."
+    ],
+    [
+     "HM-119",
+     "Automatic Feeder 10L",
+     "Pets",
+     "119.00",
+     "White",
+     "",
+     "Automatic Feeder 10L, from our Pets range. Color: White."
+    ],
+    [
+     "HM-130",
+     "Wool Throw Blanket",
+     "Home",
+     "54.00",
+     "Sand",
+     "Wool",
+     "Wool Throw Blanket, from our Home range. Color: Sand. Material: Wool."
+    ],
+    [
+     "",
+     "Wool Throw Blanket",
+     "Home",
+     "49.00",
+     "",
+     "",
+     "Wool Throw Blanket, from our Home range."
+    ]
+   ],
+   "row_numbers": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "renamed": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "written": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10,
+    11
+   ],
+   "removed": {
+    "4": 2,
+    "8": 7
+   },
+   "warnings": [
+    "Rows 10 and 11 have the same name and different prices. Both were kept"
+   ],
+   "csv": "Item Code,Product Title,Category,Price,Color,Material,Description\nFD-110,Self-Cleaning Slicker Brush,Pets,18.50,,,\"Self-Cleaning Slicker Brush, from our Pets range.\"\nFD-204,Stainless Steel Dog Bowl Red,Pets,14.00,Red,Stainless steel,\"Stainless Steel Dog Bowl Red, from our Pets range. Color: Red. Material: Stainless steel.\"\nFD-205,Stainless Steel Dog Bowl Blue,Pets,14.00,Blue,Stainless steel,\"Stainless Steel Dog Bowl Blue, from our Pets range. Color: Blue. Material: Stainless steel.\"\nEL-031,Men's USB-C Watch Charger 2m,Electronics,21.90,Black,Nylon,\"Men's USB-C Watch Charger 2m, from our Electronics range. Color: Black. Material: Nylon.\"\nEL-044,LED Desk Lamp,Home,32.00,,Aluminum,Slim desk lamp with a weighted base.\nHM-118,Automatic Feeder 5 Liters,Pets,89.99,White,,\"Automatic Feeder 5 Liters, from our Pets range. Color: White.\"\nHM-119,Automatic Feeder 10L,Pets,119.00,White,,\"Automatic Feeder 10L, from our Pets range. Color: White.\"\nHM-130,Wool Throw Blanket,Home,54.00,Sand,Wool,\"Wool Throw Blanket, from our Home range. Color: Sand. Material: Wool.\"\n,Wool Throw Blanket,Home,49.00,,,\"Wool Throw Blanket, from our Home range.\"\n"
+  },
+  "es": {
+   "columns": [
+    "Item Code",
+    "Product Title",
+    "Category",
+    "Price",
+    "Color",
+    "Material",
+    "Description"
+   ],
+   "name": "Product Title",
+   "description": "Description",
+   "rows": [
+    [
+     "FD-110",
+     "Self-Cleaning Slicker Brush",
+     "Pets",
+     "18.50",
+     "",
+     "",
+     "Self-Cleaning Slicker Brush, de nuestra línea Pets."
+    ],
+    [
+     "FD-204",
+     "Stainless Steel Dog Bowl Red",
+     "Pets",
+     "14.00",
+     "Red",
+     "Stainless steel",
+     "Stainless Steel Dog Bowl Red, de nuestra línea Pets. Color: Red. Material: Stainless steel."
+    ],
+    [
+     "FD-205",
+     "Stainless Steel Dog Bowl Blue",
+     "Pets",
+     "14.00",
+     "Blue",
+     "Stainless steel",
+     "Stainless Steel Dog Bowl Blue, de nuestra línea Pets. Color: Blue. Material: Stainless steel."
+    ],
+    [
+     "EL-031",
+     "Men's USB-C Watch Charger 2m",
+     "Electronics",
+     "21.90",
+     "Black",
+     "Nylon",
+     "Men's USB-C Watch Charger 2m, de nuestra línea Electronics. Color: Black. Material: Nylon."
+    ],
+    [
+     "EL-044",
+     "LED Desk Lamp",
+     "Home",
+     "32.00",
+     "",
+     "Aluminum",
+     "Slim desk lamp with a weighted base."
+    ],
+    [
+     "HM-118",
+     "Automatic Feeder 5 Liters",
+     "Pets",
+     "89.99",
+     "White",
+     "",
+     "Automatic Feeder 5 Liters, de nuestra línea Pets. Color: White."
+    ],
+    [
+     "HM-119",
+     "Automatic Feeder 10L",
+     "Pets",
+     "119.00",
+     "White",
+     "",
+     "Automatic Feeder 10L, de nuestra línea Pets. Color: White."
+    ],
+    [
+     "HM-130",
+     "Wool Throw Blanket",
+     "Home",
+     "54.00",
+     "Sand",
+     "Wool",
+     "Wool Throw Blanket, de nuestra línea Home. Color: Sand. Material: Wool."
+    ],
+    [
+     "",
+     "Wool Throw Blanket",
+     "Home",
+     "49.00",
+     "",
+     "",
+     "Wool Throw Blanket, de nuestra línea Home."
+    ]
+   ],
+   "row_numbers": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "renamed": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "written": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10,
+    11
+   ],
+   "removed": {
+    "4": 2,
+    "8": 7
+   },
+   "warnings": [
+    "Rows 10 and 11 have the same name and different prices. Both were kept"
+   ],
+   "csv": "Item Code,Product Title,Category,Price,Color,Material,Description\nFD-110,Self-Cleaning Slicker Brush,Pets,18.50,,,\"Self-Cleaning Slicker Brush, de nuestra línea Pets.\"\nFD-204,Stainless Steel Dog Bowl Red,Pets,14.00,Red,Stainless steel,\"Stainless Steel Dog Bowl Red, de nuestra línea Pets. Color: Red. Material: Stainless steel.\"\nFD-205,Stainless Steel Dog Bowl Blue,Pets,14.00,Blue,Stainless steel,\"Stainless Steel Dog Bowl Blue, de nuestra línea Pets. Color: Blue. Material: Stainless steel.\"\nEL-031,Men's USB-C Watch Charger 2m,Electronics,21.90,Black,Nylon,\"Men's USB-C Watch Charger 2m, de nuestra línea Electronics. Color: Black. Material: Nylon.\"\nEL-044,LED Desk Lamp,Home,32.00,,Aluminum,Slim desk lamp with a weighted base.\nHM-118,Automatic Feeder 5 Liters,Pets,89.99,White,,\"Automatic Feeder 5 Liters, de nuestra línea Pets. Color: White.\"\nHM-119,Automatic Feeder 10L,Pets,119.00,White,,\"Automatic Feeder 10L, de nuestra línea Pets. Color: White.\"\nHM-130,Wool Throw Blanket,Home,54.00,Sand,Wool,\"Wool Throw Blanket, de nuestra línea Home. Color: Sand. Material: Wool.\"\n,Wool Throw Blanket,Home,49.00,,,\"Wool Throw Blanket, de nuestra línea Home.\"\n"
+  }
+ },
+ "total": 11
+}
