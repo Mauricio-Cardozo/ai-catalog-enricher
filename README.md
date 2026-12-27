@@ -2,107 +2,54 @@
 
 # AI Catalog Enricher
 
-**Clean messy product data and generate descriptions — in one pass.**
+**Fix product names, remove duplicates and write missing descriptions in one pass.**
 
-Supplier catalogs arrive with inconsistent names, missing descriptions, duplicate entries, and weird formatting. Fixing it manually for 500+ products costs hours every week.
+Supplier catalogs arrive with shouted names, repeated products and empty descriptions. Fixing 500 products by hand takes hours. This tool cleans the file and fills in the descriptions, from your catalog data or with AI.
 
-This tool takes raw product data, cleans it, deduplicates it, and generates descriptions where they're missing — all in a single command.
+**[Try it in your browser](https://mauricio-cardozo.github.io/ai-catalog-enricher/)**: nothing to install, and your file is never uploaded. The demo doesn't use AI.
 
 ## Before → After
 
-![AI Catalog Enricher](screenshots/before-after.png)
+![A messy catalog and the same catalog after cleaning](screenshots/before-after.png)
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
-
-# Clean + generate descriptions (templates, no API key needed)
-python enrich.py sample_data/productos.csv
-
-# Descriptions in Spanish instead of English
-python enrich.py sample_data/productos.csv --lang es
-
-# With AI-generated descriptions (see "AI mode" below)
-pip install -r requirements-ai.txt
-export OPENAI_API_KEY=sk-...
-python enrich.py sample_data/productos.csv --ai
+python enrich.py sample_data/messy_catalog.csv
 ```
+
+![Terminal output](screenshots/terminal-output.png)
 
 | Option | Description |
 |--------|-------------|
-| `--lang {en,es}` | Language of the generated descriptions (default `en`) |
-| `--ai` | Generate descriptions with OpenAI or Gemini instead of templates |
+| `--lang {en,es}` | Language of the new descriptions (default `en`) |
+| `--ai` | Write descriptions with OpenAI or Gemini |
 | `-o, --output` | Output path (default `output/<input>_enriched.csv`) |
-
-## Example run
-
-![Terminal output](screenshots/terminal-output.png)
 
 ## What it does
 
 | Step | What |
 |------|------|
-| **Normalize** | Fix capitalization, spacing, special characters |
-| **Deduplicate** | Catch near-duplicates with fuzzy matching, while keeping real variants (`Talle S` vs `Talle M`, `5L` vs `10L`) |
-| **Generate descriptions** | Template mode (free) or AI mode (OpenAI/Gemini), in English or Spanish. Existing descriptions are never overwritten |
-| **Export** | Clean CSV ready for Shopify, WooCommerce, or Mercado Libre |
+| **Finds the columns** | "Product Title", "Item Name" or "Producto" are recognized. Your columns keep their names |
+| **Fixes names** | `STAINLESS STEEL BOWL` becomes `Stainless Steel Bowl`, while `iPhone`, `USB-C` and `500ml` stay right |
+| **Removes duplicates** | Catches typos, plurals and `5L` / `5 liters`. Another size, color, model or SKU is another product. If only the price differs, both rows stay and you get a warning |
+| **Writes descriptions** | Only where there is none. Existing ones are never changed |
 
-## Why combined
-
-Cleaning without descriptions leaves you with half the job done. Generating descriptions without cleaning means AI wastes tokens on garbage data. Together, they give you a store-ready catalog in one step.
+Without AI, a description is built only from your columns: "Stainless Steel Dog Bowl Red, from our Pets range. Color: Red. Material: Stainless steel."
 
 ## AI mode
 
-The AI libraries are optional. Install them with:
-
 ```bash
 pip install -r requirements-ai.txt
+export OPENAI_API_KEY=...      # or GEMINI_API_KEY; if both are set, Gemini is used
+python enrich.py sample_data/messy_catalog.csv --ai
 ```
 
-Then set one API key. If both are set, Gemini is used.
-
-```bash
-export OPENAI_API_KEY=sk-...    # OpenAI (gpt-4o-mini)
-export GEMINI_API_KEY=...       # Gemini (gemini-2.0-flash)
-python enrich.py sample_data/productos.csv --ai
-```
-
-If the library or the key is missing, or a request fails, the tool falls back to the built-in templates for the affected rows.
-
-## Example: before → after
-
-**Before** (excerpt of `sample_data/productos.csv`):
-
-```csv
-name,category,price,description
-cepillo auto. quita pelos,Mascotas,8000,
-GUANTE QUITA PELOS MASCOTAS,Mascotas,8540,
-GUANTE QUITA PELOS MASCOTAS,Mascotas,8540,
-Cama Perro Grande,Perros,15000,
-COMEDERO AUTOMATICO 5L,Mascotas,22000,
-comedero automatico 5 litros,Mascotas,22000,
-```
-
-```bash
-python enrich.py sample_data/productos.csv
-```
-
-**After** (`output/productos_enriched.csv`: duplicates removed, names fixed, descriptions filled in):
-
-```csv
-name,category,price,description
-Cepillo Auto. Quita Pelos,Mascotas,8000,Made for your pet. Cepillo Auto. Quita Pelos is designed for comfort and well-being. Order yours today!
-Guante Quita Pelos Mascotas,Mascotas,8540,Made for your pet. Guante Quita Pelos Mascotas is designed for comfort and well-being. Order yours today!
-Cama Perro Grande,Perros,15000,Perfect for your dog. Cama Perro Grande combines quality and function for everyday care. Order yours today!
-Comedero Automatico 5L,Mascotas,22000,Made for your pet. Comedero Automatico 5L is designed for comfort and well-being. Order yours today!
-```
-
-Templates are available for the categories `pets`, `dogs`, `electronics` and `home` (and their Spanish equivalents); any other category uses a generic template.
-
----
-
-**Tech stack:** Python · pandas · OpenAI API · Gemini API
+- The default models are `gpt-6-luna` and `gemini-3.5-flash-lite`. Set `OPENAI_MODEL` or `GEMINI_MODEL` to use another one.
+- The AI gets only the facts in your catalog. Text with numbers that aren't there, such as a made-up size or warranty, is rejected.
+- If a request fails, that product gets the description from catalog data and the run continues.
+- Your provider charges for each request, and the text should be read before publishing.
 
 ## Running tests
 
@@ -113,3 +60,7 @@ pip install -r requirements-dev.txt && pytest
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+**Tech stack:** Python · pandas · OpenAI API · Gemini API · Pyodide (demo)
