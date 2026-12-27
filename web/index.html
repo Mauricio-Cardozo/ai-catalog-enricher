@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean a product catalog and fill in descriptions | AI Catalog Enricher</title>
+<meta name="description" content="Fix product names, remove duplicates and write missing descriptions in an Excel or CSV catalog. It runs in your browser, so your file is never uploaded.">
+<meta property="og:title" content="Get a messy catalog ready to publish">
+<meta property="og:description" content="Names fixed, duplicates out and missing descriptions written. Your file is never uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23a8420f'/><path d='M4 5h8M4 8h4M11 8.5v5M8.5 11h5' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6 7.5h12M6 12h6M16 12.5v7M12.5 16h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Catalog Enricher</a>
+  <a href="https://github.com/Mauricio-Cardozo/ai-catalog-enricher">View the code</a>
+</nav>
+<main>
+  <header>
+    <h1>Get a messy catalog ready to publish</h1>
+    <p>Add your product list in Excel or CSV. Names get fixed, duplicates come out and products without a description get one.</p>
+  </header>
+
+  <div class="picker">
+    <label class="button big" for="file">Choose a file</label>
+    <input id="file" type="file" accept=".xlsx,.csv,.tsv">
+    <p class="or-drop">or drop it here</p>
+    <p class="private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Your file is never uploaded. It’s cleaned inside this page.</p>
+  </div>
+  <p class="samples">No file at hand? See what happens with a <button id="sample" type="button">sample catalog</button></p>
+
+  <section id="result" aria-label="Result">
+    <p id="status" role="status">Loading the sample.</p>
+    <ul id="notes"></ul>
+    <div class="actions">
+      <fieldset id="lang">
+        <legend>Description language</legend>
+        <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
+        <label><input type="radio" name="lang" value="es"><span>Spanish</span></label>
+      </fieldset>
+      <a id="download" class="button" hidden>Download clean CSV</a>
+    </div>
+
+    <div id="sheets">
+      <section class="sheet before" aria-labelledby="raw-title">
+        <div class="bar"><h2 id="raw-title">Before</h2><span id="raw-name"></span></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Original rows"><table id="raw"></table></div>
+      </section>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <section class="sheet after" aria-labelledby="clean-title">
+        <div class="bar"><h2 id="clean-title">After</h2><span id="clean-name"></span></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Clean rows"><table id="clean"></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">What this tool does</h2>
+    <div class="columns">
+      <div>
+        <h3>With your file</h3>
+        <ol>
+          <li>Fixes capitals and spacing in names, and leaves words such as “iPhone” or “USB-C” right.</li>
+          <li>Removes repeated products. Another size, color, model or SKU is never treated as a repeat.</li>
+          <li>Writes a description where there is none, using only what your catalog says.</li>
+          <li>Saves a CSV with your same columns, so it fits wherever the original did.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>What about the AI?</h3>
+        <ul>
+          <li>This page doesn’t use AI. Descriptions here are built from your columns.</li>
+          <li>The full tool can write them with OpenAI or Gemini, using your own API key, which you pay for by use.</li>
+          <li>It gives the AI only the facts in your catalog, and rejects text with numbers that aren’t there.</li>
+          <li>Read AI text before publishing it. That check doesn’t catch every mistake.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How it’s built</h3>
+        <ul>
+          <li><b>Python and pandas</b> read and clean the catalog.</li>
+          <li><b>OpenAI or Gemini</b> write the text in the full tool, if you turn them on.</li>
+          <li><b>Pyodide</b> runs that same Python in your browser, so there’s no server.</li>
+          <li><b>pytest</b> checks every rule each time the code changes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Have a catalog that needs this? <a href="https://github.com/Mauricio-Cardozo">Contact Mauricio Cardozo</a></p>
+  <p>This is a demo of an open-source Python tool. The full version adds AI descriptions and has no row limit.</p>
+</footer>
+<div class="drop" aria-hidden="true">Drop your catalog</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
